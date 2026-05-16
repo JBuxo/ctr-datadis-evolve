@@ -87,12 +87,13 @@ def validate_cups(cups: str) -> str:
 
     Especificaciones del formato CUPS:
         - **Prefijo obligatorio**: "ES" (código ISO del país)
-        - **Longitud variable**: 20-22 caracteres alfanuméricos después del prefijo
-        - **Total**: 22-24 caracteres (incluyendo "ES")
+        - **Longitud variable**: 18-22 caracteres alfanuméricos después del prefijo
+        - **Total**: 20-24 caracteres (incluyendo "ES")
         - **Caracteres válidos**: Solo letras mayúsculas (A-Z) y números (0-9)
         - **Sin separadores**: No se permiten espacios, guiones u otros caracteres
 
     Ejemplos de códigos CUPS reales:
+        - Formato 18: ``ES0021000005946311VA`` (20 caracteres totales, Iberdrola)
         - Formato 20: ``ES0031607515707001RC0F`` (22 caracteres totales)
         - Formato 22: ``ES1234567890123456789012`` (24 caracteres totales)
 
@@ -137,7 +138,7 @@ def validate_cups(cups: str) -> str:
 
             # ❌ Sin prefijo ES
             validate_cups("0031607515707001RC0F")
-            # → ValidationError: "Formato CUPS inválido. Debe ser: ES + 20-22 caracteres alfanuméricos"
+            # → ValidationError: "Formato CUPS inválido. Debe ser: ES + 18-22 caracteres alfanuméricos"
 
             # ❌ Demasiado corto
             validate_cups("ES123456")
@@ -165,7 +166,7 @@ def validate_cups(cups: str) -> str:
         validación la realiza el servidor de Datadis.
 
     Technical Details:
-        - **Regex utilizado**: ``^ES[A-Z0-9]{20,22}$``
+        - **Regex utilizado**: ``^ES[A-Z0-9]{18,22}$``
         - **Normalización**: ``.upper().strip()`` automática
         - **Performance**: Validación muy rápida usando regex compilado
         - **Memoria**: No guarda estado entre llamadas
@@ -192,12 +193,12 @@ def validate_cups(cups: str) -> str:
     cups = cups.upper().strip()
 
     # Validación de formato usando regex oficial
-    # Formato: ES + 20-22 caracteres alfanuméricos
-    cups_pattern = r"^ES[A-Z0-9]{20,22}$"
+    # Formato: ES + 18-22 caracteres alfanuméricos (longitud variable según distribuidora)
+    cups_pattern = r"^ES[A-Z0-9]{18,22}$"
 
     if not re.match(cups_pattern, cups):
         raise ValidationError(
-            "Formato CUPS inválido. Debe ser: ES + 20-22 caracteres alfanuméricos. "
+            "Formato CUPS inválido. Debe ser: ES + 18-22 caracteres alfanuméricos. "
             f"Ejemplo: ES0031607515707001RC0F. Recibido: {cups}"
         )
 
